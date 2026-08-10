@@ -1,0 +1,16 @@
+# Arduino / embedded build artifacts
+build/
+*.bin
+*.elf
+*.hex
+*.map
+*.eep
+
+# PlatformIO (if adopted later)
+.pio/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
