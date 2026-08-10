@@ -1,41 +1,37 @@
-# Teclado BLE com Dois Joysticks e Encoder
+# ESP32 BLE Keyboard with Dual Joysticks and Rotary Encoder
 
-Transforma dois joysticks e um encoder em comandos de teclado e mídia via Bluetooth Low Energy.
-
-> **Hardware alvo presumido:** ESP32. A identificação foi inferida a partir das APIs, bibliotecas e pinagem usadas no código; valide a fiação antes de energizar o circuito.
+Turns two analog joysticks and a rotary encoder into Bluetooth LE keyboard and media controls. Directional thresholds, button states, and encoder events are handled directly on the ESP32 and sent to the paired host as HID input.
 
 ## Hardware
 
-- ESP32
-- 2 joysticks analógicos com botão
-- Encoder rotativo com botão
+- ESP32 development board
+- Two dual-axis analog joysticks with push buttons
+- Quadrature rotary encoder with push button
+- Bluetooth LE host computer, tablet, or phone
 
-## Dependências
+## Dependencies
 
-### Bibliotecas externas
-- `ESP32Encoder.h` — ESP32Encoder
-- `SimpleRotary.h` — SimpleRotary
-- `BleKeyboard.h` — ESP32 BLE Keyboard (BleKeyboard)
+- **Platform:** Arduino core for ESP32
+- **Third-party libraries:** `ESP32Encoder`, `SimpleRotary`, `ESP32 BLE Keyboard`
 
-## Como executar
+## Build and Upload
 
-1. Instale o suporte de placa para **ESP32** na Arduino IDE 2.x ou ambiente compatível.
-2. Instale as bibliotecas externas listadas acima, quando houver.
-3. Abra `teclado_funcionando_bem_daora.ino` na Arduino IDE.
-4. Selecione a placa e a porta serial corretas.
-5. Compile e faça o upload do firmware.
-6. Abra o Monitor Serial em **115200 baud** para acompanhar logs e diagnóstico.
+1. Install the Espressif ESP32 board package in Arduino IDE.
+2. Install the third-party libraries listed above, if any.
+3. Open `teclado_funcionando_bem_daora.ino` and select the correct ESP32 board and serial port.
+4. Compile and upload the firmware.
 
-## Estrutura do projeto
+## Operation
 
-- `teclado_funcionando_bem_daora.ino` — firmware principal.
+- Joystick 1 uses GPIO 34/35/25 and joystick 2 uses GPIO 32/33/26.
+- The rotary encoder uses GPIO 13, 27, and 14.
+- Pair the ESP32 with the host from the Bluetooth settings, then use the joysticks and encoder as HID controls.
+- Serial diagnostics run at 115200 baud.
 
-## Boas práticas
+## Project Files
 
-- Mantenha SSIDs, senhas, tokens, chaves de API, endereços de dispositivos e endpoints privados fora do Git.
-- Revise limites elétricos, níveis lógicos, alimentação e pinagem antes de conectar sensores, motores ou módulos.
-- Para uso contínuo, considere mover configurações sensíveis para um arquivo local ignorado pelo Git ou para armazenamento seguro em runtime.
+- `teclado_funcionando_bem_daora.ino` — main firmware sketch.
 
-## Status
+## Author
 
-Código organizado para portfólio a partir de um protótipo Arduino existente. Dependências e hardware foram inferidos estaticamente; recomenda-se uma compilação e teste em bancada com o hardware real.
+Lizardino1
